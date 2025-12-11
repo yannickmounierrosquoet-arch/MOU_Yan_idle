@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
@@ -7,8 +8,10 @@ public class PointManager : MonoBehaviour
     public int points;
     public int puissance;
     public int pps;
+    public List<int> gamble;
     public TextMeshProUGUI pointTextInUI;
     public TextMeshProUGUI puissancePriceUI;
+    public TextMeshProUGUI resultatsDUI;
     public TextMeshProUGUI ppsPriceUI;
     public bool TimeUnlocked;
     void Start()
@@ -27,6 +30,16 @@ public class PointManager : MonoBehaviour
         }
         
     }
+
+    public void Gambling()
+    {
+        gamble.Add( Random.Range(1, 10));
+        gamble.Add( Random.Range(1, 10));
+        gamble.Add( Random.Range(1, 10));
+        gamble.Add( Random.Range(1, 10));
+
+    }
+
 
     public void AddPoint(int pointsAAjouter)
     {
@@ -65,7 +78,8 @@ public class PointManager : MonoBehaviour
     {
         pointTextInUI.text = $"Points : {points}";
         puissancePriceUI.text = $"Puissance pour {puissance * 10} points";
-        ppsPriceUI.text = $"Points par sec pour {pps * 10} points";
+        ppsPriceUI.text = $"Points par sec pour {(pps+1) * 10} points";
+        resultatsDUI.text = $"dealer {gamble[0]} + {gamble[1]}";
 
     }
 }
